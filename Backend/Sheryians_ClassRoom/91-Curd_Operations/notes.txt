@@ -1,9 +1,9 @@
-Jawad    pfFVC02rBJBoormv    role = admin
+Jawad => role = admin
 
 
 
 // url connects cluster to compass
-mongodb+srv://Jawad:pfFVC02rBJBoormv@cluster0.5zni9bn.mongodb.net/
+mongodb+srv://Jawad:UTV2FfZNvTo95IDc@cluster0.5zni9bn.mongodb.net/
 here mongodb+srv =  it is a protocol used for communication
 
 
