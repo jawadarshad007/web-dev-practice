@@ -3,18 +3,24 @@ aik Cluster ka andr bth sare database ho skahte hn.
 Data store hota ha database ka andr, database create hota ha cluster kr andr and aik cluster multiple database create kr skahte ha.
 
 
-Cloud services we use is AWS
+MongoDB Inc. ek technology company hai jo database products aur services provide karti hai.
+Iski popular cloud service hai:  MongoDB Atlas
+MongoDB Atlas aik Cloud database service and is ka kaam ha MongoDB host/manage karna.
+Aur MongoDB Atlas aapko AWS, Azure ya Google Cloud par apna MongoDB database host karne ki facility deta hai.
+
+App MongoDB Atlas par database host/manage kar sakte hain, and AWS par application deploy kar sakte hain
+Ye dono different services hain, lekin mil kar aapki application chalate hain.
+
 
 Types of Servers:
     1) Web server , jo ma express ki help sa create krte hn
-
     2) Database server , jo Mongodb na world ma kafi jaaga bana rkahe hn 
 
 
 
 Latency : time taken by data to travel from one point to another point
 
-Hme cluster (database) ko bth zaida secure rakhna parhta ha , is ka hm 2Layer security use krte hn
+Hme cluster (database) ko bth zaida secure rakhna parhta ha , is ka lia hm 2Layer security use krte hn
 in mongodb atlas we use 2-layer security 
 
 1)Database Users
@@ -22,3 +28,8 @@ app users create krte hn , and is ma app users ki access define krte hn , ka aik
 
  2)Network access(IP acccess)
 Network acccess ma hm ya define krte ka kn sa IP address ya range of IP address ko database access krne ki permission ha , or baki sab ko access deny kr dete hn
+
+
+
+MongoDB Compass:
+    MongoDB Compass basically MongoDB ka GUI (Graphical User Interface) software hai. Iska use aap MongoDB database ko visually manage karne ke liye karte hain.
