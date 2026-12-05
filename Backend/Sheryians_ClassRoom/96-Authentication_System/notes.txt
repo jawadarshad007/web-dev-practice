@@ -1,0 +1,60 @@
+Authentication(Who are you?)
+    Identify krna ka request kis user sa aye ha.
+    Yani system check karta hai ke aap waqai wohi user hain jo aap claim kar rahe hain.
+Real-life example:
+Suppose aap kisi bank ki mobile application open karte hain:
+1. Aap apna email/username enter karte hain.
+2. Password enter karte hain.
+3. Bank verify karta hai ke email aur password correct hain.
+4. Agar credentials correct hain, to aap login ho jate hain.
+Ye process Authentication kehlata hai.    
+
+Status Code: 401 Unauthorized (technically unauthenticated): User login/authentication nahi kar saka.
+
+
+
+Authorization(What are you allowed to do?)
+    Aik user ko kya kya krne ki permission ha. 
+    Yani system check karta hai ke authenticated user ko kis resource ya functionality ko access karne ki permission hai.
+Real-life example:
+Suppose aap ek LMS (Learning Management System) bana rahe hain.
+Is mein 3 types ke users hain:
+User            Permissions
+Admin=>         Users, courses sab manage kar sakta hai
+Instructor=>    Courses create/update kar sakta hai
+Student=>	    Courses view aur enroll kar sakta hai
+
+Ab agar Student login karta hai aur Admin Dashboard access karne ki koshish karta hai, to system usko access nahi dega.
+Ye Authorization hai.
+
+Status Code: 403 Forbidden: User authenticated hai, lekin permission nahi hai.
+
+
+
+Validation
+    Data ka format check krna ko wo theek ha ka nai.
+    Validation ka matlab hai check karna ke user jo data enter kar raha hai, woh given rules ya requirements ke mutabiq hai ya nahi.
+
+
+Verification
+    Data check krna ka wo accurate ha ka nai.
+    Verification ka matlab hai kisi information, identity, ya claim ki authenticity confirm karna.
+Example: User registration ke waqt email enter karta hai:
+jawadarshad.dev@gmail.com
+Email ka format bilkul correct hai.
+Lekin kya ye email waqai user ka hai?
+System isko kaise confirm karega? ans = OTP 
+
+
+
+
+
+
+
+Jab bhi koi user first time website pr register krta ha , to req.body ka andr iska data jata ha like name,email,password.
+Server ya 3 kaam krta ha 
+1. User ka data save krna DB ma 
+2. User data ka sath, user ka lia Token create krna and make signature with a secret name JWT_SECERT on token
+3. Server responce ma wohi token user ko send krta ha 
+
+Ab aik bar user na register kr lia , and iska pass token bhi ha too ab user server pr kuch bhi request kre ga too is request ka sath token bhi send kre ga.And ise token sa server user ko identity kre ga ka request kis user na ki ha 
