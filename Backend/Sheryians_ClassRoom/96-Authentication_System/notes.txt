@@ -48,7 +48,7 @@ System isko kaise confirm karega? ans = OTP
 
 
 
-
+------------------------------------------------------------------------------
 
 
 Jab bhi koi user first time website pr register krta ha , to req.body ka andr iska data jata ha like name,email,password.
@@ -57,4 +57,4 @@ Server ya 3 kaam krta ha
 2. User data ka sath, user ka lia Token create krna and make signature with a secret name JWT_SECERT on token
 3. Server responce ma wohi token user ko send krta ha 
 
-Ab aik bar user na register kr lia , and iska pass token bhi ha too ab user server pr kuch bhi request kre ga too is request ka sath token bhi send kre ga.And ise token sa server user ko identity kre ga ka request kis user na ki ha 
+Ab aik bar user na register kr lia , and iska pass token bhi ha too ab user server pr kuch bhi request kre ga too is request ka sath token bhi send krna lazmi hota ha .And ise token sa server user ko identity kre ga ka request kis user na ki ha 
