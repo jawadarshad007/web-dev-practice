@@ -1,0 +1,14 @@
+hm tamam APIs app.js folder ka andr create nai krte, APIs hm alag alag folders ma create krte hn like routes folder ma , jitne bhi authentication related APIs hn gyn wo hm auth.routes.js file ma create krn gyn
+
+
+
+cookies-storage:
+    ya client side pa hoti ha, iska direct access server ka pass rahte ha. Server is cookies storage ka andr koi sa bhi data likh skahta ha or agr cookies-storage ka andr koi sa data avaiable ha to wo ise read bhi kr skhata ha 
+
+ab jab bhi token create ho ga, to isko hm set kr dhn gyn cookies ka andr.Is ka lia hme aik package ki need hoti ha cookie-parser
+
+
+
+
+Database breach/leak:
+    jo data ap ka db ma tha, wo data leak ho chuka ha and ab wo kisi ka pass present ha 
