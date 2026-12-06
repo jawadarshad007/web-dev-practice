@@ -1,6 +1,7 @@
 const express = require("express");
 const userModel = require("../models/user.model")
 const jwt = require("jsonwebtoken")
+const crypto = require("crypto")
 
 const authRouter = express.Router() // app.js ka elawa agr ap ko APIs create krne ha, to app ko router ka use krna parhta ha
 
@@ -15,10 +16,14 @@ authRouter.post("/register",async (req,res)=>{
         })
     }
 
-    const user = await userModel.create({
-        name, email, password
-    })
 
+    const hash = crypto.createHash("md5").update(password).digest("hex")
+
+
+    const user = await userModel.create({
+        name, email, password: hash
+    })
+  
     // token create krne ka lia user data and JWT_SECRET ki need hoti ha 
     const token = jwt.sign(
         {
@@ -40,6 +45,7 @@ authRouter.post("/register",async (req,res)=>{
         token // is token ka andr user ka wo data hota ha, jo app token create krte waqt behjte ho 
     })
 })
+
 
 //  /api/auth/protected
 authRouter.post("/protected", (req,res)=>{
@@ -65,7 +71,7 @@ authRouter.post("/login",async (req,res)=>{
         })
     }
 
-    const isPasswordMatched = user.password === password;
+    const isPasswordMatched = user.password === crypto.createHash("md5").update(password).digest("hex");
     if(!isPasswordMatched){
         return res.status(401).json({
             message: "Invalid Password"

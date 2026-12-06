@@ -11,4 +11,6 @@ ab jab bhi token create ho ga, to isko hm set kr dhn gyn cookies ka andr.Is ka l
 
 
 Database breach/leak:
-    jo data ap ka db ma tha, wo data leak ho chuka ha and ab wo kisi ka pass present ha 
+    jo data ap ka db ma tha, wo data leak ho chuka ha and ab wo kisi ka pass present ha,Iska solution ya ha ka app password ko kr do hash.
+    1 word ka har bar hash same hi hota ha. And hash wapis sa plain text ma convert nai ho shakta.  
+    Hashing is a algorithm wo kisi bhi word ko well calculated string ma convert kr daate ha.
