@@ -28,9 +28,12 @@ authRouter.post("/register",async (req,res)=>{
     const token = jwt.sign(
         {
             id: user._id,
-            email: user.email
+            
         },
-        process.env.JWT_SECRET
+        process.env.JWT_SECRET,
+        {
+            expiresIn: "1h" // token ki expiry time 1 hour ka set kr di ha
+        }
     )
 
 // ab jab bhi user dobara server pr request kre ga to, to is request ka sath token bhi jahe ga, to is ka lia hm     
@@ -47,12 +50,22 @@ authRouter.post("/register",async (req,res)=>{
 })
 
 
-//  /api/auth/protected
-authRouter.post("/protected", (req,res)=>{
-    console.log(req.cookies)
+//  /api/auth/get-user
+authRouter.get("/get-user",async (req,res)=>{
+    console.log(req.cookies.jwt_token) // ab ap ka server cookie-storage ma data read kr skhata ha
+
+    const token = req.cookies.jwt_token;
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET) // it verify token ka ya hamre server na create kia tha ka nai
+    // agr token theek nikla to wo user ka data mil jahe ga jis user-data sa hm na token create kia tha is user ka
+    console.log(decoded)
+
+    const user =await userModel.findById(decoded.id)
 
     res.status(200).json({
-        message: "Protected route hit successfully"
+        message: "Get user route hit successfully",
+        name : user.name,
+        email: user.email
     })
 })
 
@@ -82,7 +95,10 @@ authRouter.post("/login",async (req,res)=>{
         {
             id: user._id
         },
-        process.env.JWT_SECRET
+        process.env.JWT_SECRET,
+        {
+            expiresIn: "1h"
+        }
     )
 
     res.cookie("jwt_token", token)

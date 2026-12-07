@@ -5,7 +5,8 @@ hm tamam APIs app.js folder ka andr create nai krte, APIs hm alag alag folders m
 cookies-storage:
     ya client side pa hoti ha, iska direct access server ka pass rahte ha. Server is cookies storage ka andr koi sa bhi data likh skahta ha or agr cookies-storage ka andr koi sa data avaiable ha to wo ise read bhi kr skhata ha 
 
-ab jab bhi token create ho ga, to isko hm set kr dhn gyn cookies ka andr.Is ka lia hme aik package ki need hoti ha cookie-parser
+ab jab bhi token create ho ga, to isko hm set kr dhn gyn cookies ka andr.Is ka lia hme aik package ki need hoti ha cookie-parser.
+Token Cookie-storage ka andr hi khoun save kia jata ha ?? because  iska direct access server ka pass rahte ha, wo is ma read/write kr skhata ha .
 
 
 
